@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --gw-primary: #337ab7;
+  --gw-primary-hover: #286090;
+  --gw-primary-soft: rgba(51, 122, 183, 0.1);
+  --gw-primary-fg: #ffffff;
+  --gw-bg: #ffffff;
+  --gw-page: #ffffff;
+  --gw-nav: #f8f8f8;
+  --gw-nav-line: #e7e7e7;
+  --gw-surface: #ffffff;
+  --gw-soft: #f5f5f5;
+  --gw-line: #dddddd;
+  --gw-row-line: #eeeeee;
+  --gw-input-line: #cccccc;
+  --gw-text: #333333;
+  --gw-muted: #777777;
+  --gw-today: #e74c3c;
+  --gw-font-size: 13.5px;
+  --gw-list-height: 36px;
+}
+
+html.dark {
+  --gw-primary-soft: rgba(96, 165, 250, 0.16);
+  --gw-bg: #151b23;
+  --gw-page: #0f141a;
+  --gw-nav: #161d26;
+  --gw-nav-line: #283341;
+  --gw-surface: #1b232d;
+  --gw-soft: #232d39;
+  --gw-line: #2f3b49;
+  --gw-row-line: #283341;
+  --gw-input-line: #3a4757;
+  --gw-text: #e2e8f0;
+  --gw-muted: #94a3b8;
+  --gw-today: #e74c3c;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--gw-line);
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: var(--gw-font-size);
+    background-color: var(--gw-page);
+    color: var(--gw-text);
+    line-height: 1.45;
+  }
+
+  /* Calm, soft horizontal row dividers matching the main dashboard tables */
+  .divide-y > :not(:first-child) {
+    border-top-color: var(--gw-row-line);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+  select,
+  textarea {
+    border-color: var(--gw-input-line);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--gw-primary);
+    box-shadow: 0 0 0 2px var(--gw-primary-soft);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.gw-surface {
+  background-color: var(--gw-surface);
+  border-color: var(--gw-line);
+}
+
+.gw-soft {
+  background-color: var(--gw-soft);
+}
+
+.gw-btn-primary {
+  background-color: var(--gw-primary);
+  color: var(--gw-primary-fg);
+}
+.gw-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.gw-text-primary {
+  color: var(--gw-primary);
+}
+html.dark .gw-text-primary {
+  color: color-mix(in srgb, var(--gw-primary) 55%, #ffffff);
+}
+
+.gw-ring-primary:focus-visible {
+  outline: 2px solid var(--gw-primary);
+  outline-offset: 2px;
+}
+
+/* Smooth modal/layer entrance per spec (24px lift, 0.2s) */
+@keyframes gwLayerIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.gw-layer-enter {
+  animation: gwLayerIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-layer-enter {
+    animation: none;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Print overrides: always light theme */
+@media print {
+  html.dark {
+    --gw-bg: #ffffff;
+    --gw-page: #ffffff;
+    --gw-surface: #ffffff;
+    --gw-soft: #f4f6f8;
+    --gw-line: #d1d5db;
+    --gw-text: #111827;
+    --gw-muted: #4b5563;
+  }
+}

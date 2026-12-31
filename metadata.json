@@ -1,0 +1,6 @@
+{
+  "name": "Groupware9-G",
+  "description": "사내 협업 및 전자결재·근태·프로젝트·메신저·메일·관리를 통합한 한국어 그룹웨어",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
