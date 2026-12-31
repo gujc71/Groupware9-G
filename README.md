@@ -1,8 +1,16 @@
 # Groupware9-G
 
+> 본 프로젝트는 기존에 개발한 그룹웨어([Groupware9-N](https://github.com/gujc71/Groupware9-N))를 문서화한 뒤, 해당 문서를 바탕으로 **Google AI Studio**를 활용해 재개발한 웹 애플리케이션입니다.
+
 사내 협업, 전자결재, 일정·자원 예약, 근태·휴가, 프로젝트 관리, 실시간 메신저, 메일, 주소록 및 시스템 관리를 하나로 통합한 **한국어 엔터프라이즈 그룹웨어** 웹 애플리케이션입니다.
 
 클래식 **Groupware 9 (SB Admin 2)** 스타일의 담백하고 직관적인 UI를 바탕으로 React + Vite + Express + TypeScript 풀스택 구조로 구성되어 있습니다.
+
+다음 접속 정보를 이용하여 Groupware9을 사용해 볼 수 있습니다.
+
+- **서버**: [groupware9-g.ai.studio](https://groupware9-g.ai.studio)
+- **계정**: `demo_emp_01` ~ `demo_emp_20`
+- **비밀번호**: 계정과 동일
 
 ---
 
